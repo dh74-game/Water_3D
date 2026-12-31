@@ -42,8 +42,7 @@ float rz=texture(AE,q).g;if(rz>.03){float n1=texture(Q,q*26.60+T*.004).r,n2=text
 c=mix(c,FC*LM,smoothstep(.6,.7,n1)*smoothstep(.4,.6,n2)*smoothstep(.03,.35,rz)*(H>.002?.7:.45));}
 if(LP.w>0.){vec2 lv=W.xz-LP.xz;float gl1=.55+.9*texture(Q,W.xz*.9+T*.05).r;
 c+=vec3(1.,.22,.12)*LP.w*gl1*(.55*exp(-dot(lv,lv)*2.2)+.4*exp(-dot(lv,lv)*26.));}
-if(BR.z>0.){float bd=distance(W.xz,BR.xy),bf=bd<BR.z?pow(1.-smoothstep(0.,BR.z,bd),BR.w):0.,px=fwidth(bd)*1.2;
-c=mix(c,vec3(1),.42*bf);c=mix(c,vec3(1),.7*(1.-smoothstep(px*.5,px*1.5,abs(bd-BR.z))));
-float half_=BR.z*(.5-sin(asin(1.-2.*pow(.5,1./BR.w))/3.));half_=BR.z-half_;
-c=mix(c,vec3(1),.35*(1.-smoothstep(0.,px,abs(bd-half_))));}
+if(BR.z>0.){float bd=distance(W.xz,BR.xy),px=fwidth(bd)*1.2,bf=1.-smoothstep(BR.w,max(BR.z,BR.w+px),bd);
+c=mix(c,vec3(1),.3*bf);c=mix(c,vec3(1),.75*(1.-smoothstep(px*.5,px*1.5,abs(bd-BR.w))));
+c=mix(c,vec3(1),.45*(1.-smoothstep(px*.5,px*1.5,abs(bd-BR.z))));}
 o=vec4(c,1);}`);

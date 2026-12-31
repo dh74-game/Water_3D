@@ -1,1 +1,2 @@
 #bh{position:fixed;top:calc(28px + env(safe-area-inset-top));left:10px;max-width:60vw;font-size:12px;background:#27303ab3;padding:5px 8px;border-radius:6px;}#bh label{display:flex;gap:6px;align-items:center}#bh input{width:110px}#bh label span{min-width:34px}
+#bh label[hidden]{display:none}

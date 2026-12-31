@@ -3,9 +3,8 @@
 Sa bàn cát và nước, WebGL2 thuần, không cần bước build.
 
 ## Chạy
-- Mở `index.html` bằng trình duyệt, hoặc `python3 -m http.server` rồi vào http://localhost:8000.
-- Đẩy lên nhánh `main` thì GitHub Actions tự deploy.
-[preview here](https://dh74-game.github.io/Water_3D/)
+Mở `index.html` bằng trình duyệt, hoặc `python3 -m http.server` rồi vào http://localhost:8000.
+Đẩy lên nhánh `main` thì GitHub Actions tự deploy.
 
 ## Cấu trúc (Feature-Sliced Design)
 | Thư mục | Nội dung |
