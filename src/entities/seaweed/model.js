@@ -38,4 +38,4 @@ gl.bindVertexArray(null)}
 function weedPass(){if(!PFB||PFB.w!=cv.width||PFB.h!=cv.height){if(PFB){gl.deleteTexture(PFB.t);gl.deleteRenderbuffer(PFB.r);gl.deleteFramebuffer(PFB.f)}
 const t=gl.createTexture();gl.activeTexture(33991);gl.bindTexture(3553,t);gl.texImage2D(3553,0,32856,cv.width,cv.height,0,6408,5121,null);for(const q of[10240,10241])gl.texParameteri(3553,q,9728);for(const q of[10242,10243])gl.texParameteri(3553,q,33071);
 const r=gl.createRenderbuffer();gl.bindRenderbuffer(36161,r);gl.renderbufferStorage(36161,33190,cv.width,cv.height);const f=gl.createFramebuffer();gl.bindFramebuffer(36160,f);gl.framebufferTexture2D(36160,36064,3553,t,0);gl.framebufferRenderbuffer(36160,36096,36161,r);PFB={t,r,f,w:cv.width,h:cv.height}}
-gl.bindFramebuffer(36160,PFB.f);const cc=gl.getParameter(3106);gl.clearColor(0,0,0,0);gl.clear(16640);if(!UW)drawWeed();gl.bindFramebuffer(36160,null);gl.clearColor(...cc)}
+gl.bindFramebuffer(36160,PFB.f);const cc=gl.getParameter(3106);gl.clearColor(0,0,0,0);gl.clear(16640);if(!UW){drawWeed();drawHulls()}gl.bindFramebuffer(36160,null);gl.clearColor(...cc)}

@@ -14,7 +14,7 @@ cv.onpointerleave=()=>hv=null;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);ptr=e;pinch=0};
 cv.onpointermove=e=>{if(e.pointerType!='touch')hv=e;const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,e);
 if(pts.size>1){const[a,c]=[...pts.values()],d=Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY);if(pinch)dist=Math.max(9,Math.min(38,dist*pinch/d));pinch=d;ptr=null;return}
-ptr=e;if(!tool&&UW){yaw+=(e.clientX-o.clientX)*.005;upit=Math.max(-1,Math.min(1.3,upit+(e.clientY-o.clientY)*.004))}else if(!tool){yaw-=(e.clientX-o.clientX)*.006;pit=Math.max(.3,Math.min(1.45,pit+(e.clientY-o.clientY)*.005))}};
+ptr=e;if(!tool&&UW){yaw+=(e.clientX-o.clientX)*.005;upit=Math.max(-1,Math.min(1.3,upit+(e.clientY-o.clientY)*.004))}else if(!tool){yaw-=(e.clientX-o.clientX)*.006;pit=Math.max(0,Math.min(1.45,pit+(e.clientY-o.clientY)*.005))}};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);ptr=null;pinch=0};
 cv.addEventListener('wheel',e=>{e.preventDefault();const dy=(e.deltaY||e.deltaX)*(e.deltaMode?33:1);
 if(UW){dive(-dy*.002);return}
