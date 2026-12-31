@@ -11,7 +11,7 @@ vec2 inv=1./(v.xz+1e-5),ex=max((7.-X.xz)*inv,(-7.-X.xz)*inv);float path=min(ex.x
 if(v.y>0.)path=min(path,max(dn,0.)/v.y);
 o=vec4(c,clamp(path/4.,.004,1.));}`);
 const weedM=[];let plants=[],PFB=null;
-WEED.forEach(async(t,n)=>{const raw=Uint8Array.from(atob(t),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+WEED.forEach(async(t,n)=>{const raw=Uint8Array.from(atob(t),c=>c.charCodeAt(0));WEED[n]=null;const buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
 const[nv,ni]=new Uint32Array(buf,0,2);let at=8;const v=gl.createVertexArray();gl.bindVertexArray(v);
 const attr=(loc,size,type,len,Arr)=>{const q=gl.createBuffer();gl.bindBuffer(34962,q);gl.bufferData(34962,new Uint8Array(buf,at,len),35044);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,type,true,0,0);at+=len};
 attr(0,3,5122,nv*6);const e=gl.createBuffer();gl.bindBuffer(34963,e);gl.bufferData(34963,new Uint8Array(buf,at,ni*2),35044);at+=ni*2;
@@ -30,7 +30,7 @@ let px=p.x,py=b[k]-.02,pz=p.z,below=[0,0];const lay=depth<.2?1.4:0;
 for(let j=0;j<6;j++){const i=j*4,a=p.a,tx=Math.max(-1.3,Math.min(1.3,fx*(.35+j*.22)+Math.sin(T*1.9+p.ph+j*.8)*.035*j+lay)),tz=Math.max(-1.3,Math.min(1.3,fz*(.35+j*.22)+Math.cos(T*1.6+p.ph*1.7+j*.7)*.035*j)),st=26-j*3.4;
 for(let n=0;n<2;n++){const d=dt/2;a[i+2]+=((tx-a[i])*st-a[i+2]*3.2)*d;a[i+3]+=((tz-a[i+1])*st-a[i+3]*3.2)*d;a[i]+=a[i+2]*d;a[i+1]+=a[i+3]*d}
 const l=Math.hypot(a[i],1,a[i+1]),dx=a[i]/l,dy=1/l,dz=a[i+1]/l;
-if(j==0){py+=.0354*sc}p.J.set([px,py,pz],j*3);p.D.set([dx,dy,dz],j*3);px+=dx*.11092*sc;py+=dy*.11092*sc;pz+=dz*.11092*sc}}}
+if(j==0){py+=.0354*sc}const t=j*3,J=p.J,D=p.D;J[t]=px;J[t+1]=py;J[t+2]=pz;D[t]=dx;D[t+1]=dy;D[t+2]=dz;px+=dx*.11092*sc;py+=dy*.11092*sc;pz+=dz*.11092*sc}}}
 function drawWeed(fog){if(!weedM.length)return;use(weed);gl.uniform1f(weed.u('UWM'),fog?1:0);gl.uniform3fv(weed.u('FOGC'),fog||[0,0,0]);gl.uniform4fv(weed.u('LPW'),LMP);
 for(const p of plants){const m=weedM[p.m];if(!m||h[cell(p.x,p.z)]<.1)continue;gl.bindVertexArray(m.v);gl.uniform3fv(weed.u('JP'),p.J);gl.uniform3fv(weed.u('JD'),p.D);gl.uniform1f(weed.u('SC_'),p.sc);gl.drawElements(4,m.ni,5123,0)}
 gl.bindVertexArray(null)}
@@ -38,4 +38,4 @@ gl.bindVertexArray(null)}
 function weedPass(){if(!PFB||PFB.w!=cv.width||PFB.h!=cv.height){if(PFB){gl.deleteTexture(PFB.t);gl.deleteRenderbuffer(PFB.r);gl.deleteFramebuffer(PFB.f)}
 const t=gl.createTexture();gl.activeTexture(33991);gl.bindTexture(3553,t);gl.texImage2D(3553,0,32856,cv.width,cv.height,0,6408,5121,null);for(const q of[10240,10241])gl.texParameteri(3553,q,9728);for(const q of[10242,10243])gl.texParameteri(3553,q,33071);
 const r=gl.createRenderbuffer();gl.bindRenderbuffer(36161,r);gl.renderbufferStorage(36161,33190,cv.width,cv.height);const f=gl.createFramebuffer();gl.bindFramebuffer(36160,f);gl.framebufferTexture2D(36160,36064,3553,t,0);gl.framebufferRenderbuffer(36160,36096,36161,r);PFB={t,r,f,w:cv.width,h:cv.height}}
-gl.bindFramebuffer(36160,PFB.f);const cc=gl.getParameter(3106);gl.clearColor(0,0,0,0);gl.clear(16640);if(!UW){drawWeed();drawHulls()}gl.bindFramebuffer(36160,null);gl.clearColor(...cc)}
+gl.bindFramebuffer(36160,PFB.f);gl.clearColor(0,0,0,0);gl.clear(16640);if(!UW){drawWeed();drawHulls()}gl.bindFramebuffer(36160,null);gl.clearColor(...SK.BG,1)}

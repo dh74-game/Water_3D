@@ -13,6 +13,6 @@ weedPass();let fog=[0,0,0];if(UW){const l=SK.AMB,u=SK.SUN;fog=[.06,.3,.34].map((
 use(under);gl.uniform3fv(under.u('CX'),UB[0]);gl.uniform3fv(under.u('CY'),UB[1]);gl.uniform3fv(under.u('CZ'),UB[2]);gl.uniform3fv(under.u('FOG'),fog);gl.uniform2f(under.u('RES'),cv.width,cv.height);gl.bindVertexArray(null);gl.drawArrays(4,0,3);drawWeed(fog)}
 use(obj);gl.uniform4f(obj.u('UF'),...fog,UW?1:0);gl.bindVertexArray(castle.v);gl.uniform2f(obj.u('TL'),CS?CS.p:0,CS?CS.q:0);gl.uniform1f(obj.u('SQ'),CS?CS.d:0);gl.uniform4f(obj.u('O'),(CASTLE[MAP][0]-.5)*S,.27+(CS?CS.y:0),(CASTLE[MAP][1]-.5)*S,0);gl.drawArrays(4,0,castle.n);gl.uniform1f(obj.u('SQ'),0);
 for(const o of fl){const m=M3[o.t];gl.uniform2f(obj.u('TL'),o.p,o.q);gl.bindVertexArray(m.v);gl.uniform4f(obj.u('O'),o.x,o.y-(o.t==1?.06:0),o.z,o.r);gl.drawArrays(4,0,m.n)}
-if(UW)return;use(surf);gl.bindVertexArray(grid.v);gl.drawElements(4,id.length,5123,0);
+if(UW)return;use(surf);gl.bindVertexArray(grid.v);gl.drawElements(4,IDN,5123,0);
 use(wall);gl.uniform1f(wall.u('W'),0);gl.bindVertexArray(walls[0].v);gl.drawArrays(4,0,walls[0].n);
 gl.enable(3042);gl.blendFunc(770,771);gl.uniform1f(wall.u('W'),1);gl.bindVertexArray(walls[1].v);gl.drawArrays(4,0,walls[1].n);gl.disable(3042);drawLamp()}
